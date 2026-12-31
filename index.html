@@ -104,7 +104,7 @@ button, input, select { font-family: inherit; }
 .gate-card h1 { margin: 0; font-size: 22px; }
 .gate-lead { margin: 8px 0 20px; font-size: 13px; color: var(--muted); line-height: 1.55; }
 .field { display: block; margin-bottom: 13px; font-size: 12.5px; font-weight: 600; }
-.field .input { display: block; width: 100%; height: 42px; margin-top: 5px; font-size: 14px; }
+.field .input, .field select { display: block; width: 100%; height: 42px; margin-top: 5px; font-size: 14px; }
 .gate-note { margin: 12px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
 .gate-err { min-height: 20px; margin: 8px 0; font-size: 13px; color: var(--crimson); font-weight: 600; }
 details.adv { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 12px; color: var(--muted); }
@@ -152,7 +152,7 @@ details.adv summary { cursor: pointer; font-weight: 600; }
 
 /* KPI Ledger */
 .kpi-grid {
-  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px; margin-bottom: 16px;
 }
 .kpi-card {
@@ -174,7 +174,7 @@ details.adv summary { cursor: pointer; font-weight: 600; }
 .section-head span { font-size: 12px; color: var(--muted); }
 
 .site-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px; margin-bottom: 18px;
 }
 .site-card {
@@ -281,6 +281,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
   box-shadow: -12px 0 40px rgba(0,0,0,.18);
 }
 .drawer-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.drawer-head .btn { flex-shrink: 0; white-space: nowrap; }
 .drawer-card {
   border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
   background: var(--bg); margin-bottom: 10px;
@@ -299,10 +300,53 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
 .empty { padding: 26px; text-align: center; color: var(--muted); font-size: 13px; }
 .pager { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.billing-card {
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  background: var(--bg);
+}
+.billing-card h4 { margin: 0 0 10px; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.codes-out {
+  margin-top: 12px; padding: 12px; border-radius: 10px;
+  border: 1px solid var(--amber); background: var(--amber-soft);
+}
+.codes-out-warn { font-size: 12px; color: var(--amber); font-weight: 600; margin-bottom: 8px; line-height: 1.45; }
+.codes-textarea {
+  width: 100%; min-height: 118px; padding: 9px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px;
+  line-height: 1.6; resize: vertical;
+}
+.subtabs {
+  display: inline-flex; gap: 4px; background: var(--surface-2); padding: 3px;
+  border-radius: 9px; margin-bottom: 12px;
+}
+.subtabs button {
+  height: 30px; padding: 0 12px; border-radius: 6px; border: none;
+  background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.subtabs button.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.inline-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ok-msg { color: var(--accent); font-weight: 600; }
+.err-msg { color: var(--crimson); font-weight: 600; }
+.drawer-grant {
+  display: grid; grid-template-columns: 1fr 82px auto; gap: 8px; align-items: center;
+  margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line);
+}
+.badge.green { background: var(--accent-soft); color: var(--accent); }
+.site-pay-line {
+  font-size: 11.5px; color: var(--accent); margin-top: 4px;
+  display: flex; justify-content: space-between; font-weight: 600;
+}
+@media (max-width: 640px) {
+  .drawer-grant { grid-template-columns: 1fr 1fr; }
+  .drawer-grant button { grid-column: 1 / -1; }
+}
 
 /* Responsive */
 @media (max-width: 1120px) {
   .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .site-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chart-grid { grid-template-columns: 1fr; }
   .split-grid { grid-template-columns: 1fr; }
 }
@@ -313,6 +357,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
   .wrap { padding: 12px 12px 40px; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .kpi-val { font-size: 21px; }
+  .site-grid { grid-template-columns: 1fr; }
   .clock-pill { display: none; }
   .form-grid { grid-template-columns: 1fr; }
 }
@@ -391,12 +436,14 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
       </div>
     </section>
 
-    <!-- KPI 6 指标 -->
+    <!-- KPI 8 指标（4×2） -->
     <section class="kpi-grid" id="kpi-grid">
       <div class="kpi-card accent"><div class="kpi-label">全站用户总数</div><div class="kpi-val tabular" id="k-total">--</div><div class="kpi-sub" id="k-new">区间新增 --</div></div>
       <div class="kpi-card"><div class="kpi-label">区间独立访客 (UV)</div><div class="kpi-val tabular" id="k-uv">--</div><div class="kpi-sub" id="k-active">活跃账号 --</div></div>
       <div class="kpi-card"><div class="kpi-label">区间访问量 (PV)</div><div class="kpi-val tabular" id="k-pv">--</div><div class="kpi-sub">register/login/resume</div></div>
       <div class="kpi-card"><div class="kpi-label">云端保存次数</div><div class="kpi-val tabular" id="k-saves">--</div><div class="kpi-sub">北京时间按日聚合</div></div>
+      <div class="kpi-card accent"><div class="kpi-label">有效课程授权</div><div class="kpi-val tabular" id="k-ent">--</div><div class="kpi-sub" id="k-unused">待核销码 --</div></div>
+      <div class="kpi-card accent"><div class="kpi-label">已核销兑换码</div><div class="kpi-val tabular" id="k-used">--</div><div class="kpi-sub" id="k-rev">参考营收 --</div></div>
       <div class="kpi-card"><div class="kpi-label">有效登录会话</div><div class="kpi-val tabular" id="k-sess">--</div><div class="kpi-sub">30 天 TTL</div></div>
       <div class="kpi-card warn"><div class="kpi-label">当前锁定账号</div><div class="kpi-val tabular" id="k-locked">--</div><div class="kpi-sub">连续输错 5 次锁 15 分钟</div></div>
     </section>
@@ -442,6 +489,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
     <section class="panel">
       <div class="tabs" id="main-tabs">
         <button type="button" class="tab active" data-tab="leaderboard">用户活跃排行榜</button>
+        <button type="button" class="tab" data-tab="billing">付费与兑换码</button>
         <button type="button" class="tab" data-tab="users">跨站学习记录</button>
         <button type="button" class="tab" data-tab="analytics">科目进度 · 正确率 · 错题统计</button>
         <button type="button" class="tab" data-tab="sites">网站注册与导出</button>
@@ -460,6 +508,130 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
             </thead>
             <tbody id="tb-leaderboard"></tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- 1.5 付费与兑换码管理 -->
+      <div id="tab-billing" hidden>
+        <div class="split-grid" style="margin-bottom:16px">
+          <div class="billing-card">
+            <h4><span>批量生成兑换码</span><span class="badge teal">仅存 SHA-256 哈希</span></h4>
+            <form id="code-gen-form" class="form-grid">
+              <label class="field">目标科目
+                <select id="cg-site" name="site_id" required></select>
+              </label>
+              <label class="field">生成数量（1–200）
+                <input class="input tabular" type="number" name="count" min="1" max="200" value="10" required>
+              </label>
+              <label class="field">有效天数
+                <input class="input tabular" type="number" name="valid_days" min="1" max="3650" value="180" required>
+              </label>
+              <label class="field">参考单价（元）
+                <input class="input tabular" type="number" name="price_cny" min="0" max="9999" step="0.01" value="9.90" required>
+              </label>
+              <label class="field" style="grid-column:1/-1">批次备注（便于追踪或整批作废）
+                <input class="input" name="batch_note" maxlength="60" placeholder="如 xianyu_20261231">
+              </label>
+              <div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <span id="cg-msg" style="font-size:12.5px;color:var(--muted)"></span>
+                <button type="submit" class="btn btn-primary" id="cg-submit">立即生成兑换码</button>
+              </div>
+            </form>
+            <div class="codes-out" id="code-gen-result" hidden>
+              <div class="codes-out-warn">⚠️ 明文兑换码仅此次显示，关闭或刷新页面后无法二次查询（数据库仅保留哈希与尾号）。请立即复制或导出 CSV 备份！</div>
+              <textarea class="codes-textarea" id="cg-output" readonly aria-label="本次生成的明文兑换码"></textarea>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+                <button type="button" class="btn btn-primary btn-sm" id="cg-copy">复制全部</button>
+                <button type="button" class="btn btn-sm" id="cg-csv">下载 CSV</button>
+                <button type="button" class="btn btn-sm btn-danger" id="cg-clear">清空明文</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="billing-card">
+            <h4><span>手动发放 / 续期账户权限</span><span class="badge amber">免码直开</span></h4>
+            <form id="grant-form" class="form-grid">
+              <label class="field" style="grid-column:1/-1">学生用户名（或 user_id）
+                <input class="input" name="target" list="dl-users" required autocomplete="off" placeholder="输入用户名，支持自动补全">
+                <datalist id="dl-users"></datalist>
+              </label>
+              <label class="field">开通科目
+                <select id="gf-site" name="site_id" required></select>
+              </label>
+              <label class="field">授权天数（续期自动叠加）
+                <input class="input tabular" type="number" name="valid_days" min="1" max="3650" value="180" required>
+              </label>
+              <div style="grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+                <span id="gf-msg" style="font-size:12.5px;color:var(--muted)"></span>
+                <button type="submit" class="btn btn-primary" id="gf-submit">发放 / 续期权限</button>
+              </div>
+            </form>
+            <p style="margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.55">
+              提示：直接发放会写入 <code>hub.user_entitlements</code>（来源标记 <code>admin</code>），学生刷新课程页即可解锁；若原授权未到期，会在原到期日基础上自动叠加天数。也可在排行榜或用户列表中点击任意学生姓名直接开通/收回。
+            </p>
+          </div>
+        </div>
+
+        <div class="subtabs" id="billing-subtabs">
+          <button type="button" class="active" data-btab="codes">兑换码库存与核销</button>
+          <button type="button" data-btab="entitlements">账户已发放权限</button>
+        </div>
+
+        <div id="btab-codes">
+          <div class="inline-bar">
+            <select id="cf-site" aria-label="按科目筛选兑换码"><option value="">全部科目</option></select>
+            <select id="cf-status" aria-label="按状态筛选兑换码">
+              <option value="">全部状态</option>
+              <option value="unused">待核销</option>
+              <option value="used">已核销</option>
+              <option value="revoked">已作废</option>
+            </select>
+            <input type="search" class="input" id="cf-q" placeholder="搜索尾号 / 批次 / 核销人" style="width:200px">
+            <button type="button" class="btn btn-sm btn-primary" id="cf-apply">筛选</button>
+            <button type="button" class="btn btn-sm btn-danger" id="cf-revoke-batch">按批次作废</button>
+            <button type="button" class="btn btn-sm" id="cf-export">导出 CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>科目</th><th>尾号提示</th><th>状态</th><th>面值 / 天数</th>
+                  <th>批次备注</th><th>核销用户</th><th>核销时间 (北京)</th><th>创建时间</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="tb-codes"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <span id="codes-page-info">--</span>
+            <button type="button" class="btn btn-sm" id="codes-prev">上一页</button>
+            <button type="button" class="btn btn-sm" id="codes-next">下一页</button>
+          </div>
+        </div>
+
+        <div id="btab-entitlements" hidden>
+          <div class="inline-bar">
+            <select id="ef-site" aria-label="按科目筛选授权"><option value="">全部科目</option></select>
+            <input type="search" class="input" id="ef-q" placeholder="搜索学生用户名" style="width:190px">
+            <button type="button" class="btn btn-sm btn-primary" id="ef-apply">筛选</button>
+            <button type="button" class="btn btn-sm" id="ef-export">导出 CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>用户名</th><th>科目</th><th>状态</th><th>到期时间 (北京)</th>
+                  <th>剩余天数</th><th>来源</th><th>尾号 / 备注</th><th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="tb-entitlements"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <span id="ent-page-info">--</span>
+            <button type="button" class="btn btn-sm" id="ent-prev">上一页</button>
+            <button type="button" class="btn btn-sm" id="ent-next">下一页</button>
+          </div>
         </div>
       </div>
 
@@ -511,7 +683,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
             <h4 style="margin:0 0 10px;font-size:13.5px">已注册站点列表</h4>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>site_id</th><th>名称</th><th>状态</th><th>学习人数</th><th>答案键</th><th>区间 UV/PV</th></tr></thead>
+                <thead><tr><th>site_id</th><th>名称</th><th>状态</th><th>学习人数</th><th>已授权</th><th>余码</th><th>答案键</th><th>区间 UV/PV</th></tr></thead>
                 <tbody id="tb-sites"></tbody>
               </table>
             </div>
@@ -634,7 +806,21 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
     usersTotal: 0,
     lastLeaderboard: [],
     lastTrends: [],
-    lastHeatmap: []
+    lastHeatmap: [],
+    codesSiteId: '',
+    codesStatus: '',
+    codesQ: '',
+    codesOffset: 0,
+    codesLimit: 50,
+    codesTotal: 0,
+    lastCodes: [],
+    lastGenMeta: null,
+    entSiteId: '',
+    entQ: '',
+    entOffset: 0,
+    entLimit: 50,
+    entTotal: 0,
+    lastEntitlements: []
   };
 
   function readCfg() {
@@ -730,6 +916,10 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
   async function signOut() {
     const sess = state.session;
     saveSession(null);
+    state.lastGenMeta = null;
+    const cgOut = $('#cg-output'), cgRes = $('#code-gen-result');
+    if (cgOut) cgOut.value = '';
+    if (cgRes) cgRes.hidden = true;
     if (sess?.access_token) {
       fetch(`${state.url}/auth/v1/logout`, {
         method: 'POST',
@@ -786,6 +976,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
       state.usersTotal = us.total || 0;
 
       syncSiteDropdown();
+      syncUserDatalist(state.lastLeaderboard, us.items || []);
       renderOverview(ov);
       renderTrends(state.lastTrends);
       renderHeatmap(state.lastHeatmap);
@@ -793,6 +984,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
       renderUsers(us.items || [], us.total || 0);
       renderAnalytics(ws);
       renderSitesTable(state.sites);
+      await loadBillingLists();
     } catch (e) {
       if (e.authDenied) {
         $('#login-err').textContent = e.message || '无管理员权限，已退出。';
@@ -806,12 +998,174 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
   }
 
   function syncSiteDropdown() {
-    const sel = $('#f-site');
-    const prev = state.siteId;
-    sel.innerHTML = '<option value="">全部网站</option>' + state.sites.map(s =>
+    const allOpts = state.sites.map(s =>
       `<option value="${esc(s.site_id)}">${esc(s.site_name)} (${esc(s.site_id)})</option>`
     ).join('');
+    const activeOpts = state.sites.filter(s => s.is_active).map(s => {
+      const pfx = s.config?.code_prefix ? ` [${s.config.code_prefix}]` : '';
+      return `<option value="${esc(s.site_id)}">${esc(s.site_name)}${esc(pfx)}</option>`;
+    }).join('') || allOpts;
+
+    const sel = $('#f-site');
+    const prev = state.siteId;
+    sel.innerHTML = '<option value="">全部网站</option>' + allOpts;
     sel.value = prev;
+
+    const cf = $('#cf-site');
+    if (cf) { cf.innerHTML = '<option value="">全部科目</option>' + allOpts; cf.value = state.codesSiteId; }
+    const ef = $('#ef-site');
+    if (ef) { ef.innerHTML = '<option value="">全部科目</option>' + allOpts; ef.value = state.entSiteId; }
+    for (const id of ['#cg-site', '#gf-site']) {
+      const el = $(id);
+      if (el) {
+        const cur = el.value;
+        el.innerHTML = activeOpts;
+        if (cur && [...el.options].some(o => o.value === cur)) el.value = cur;
+      }
+    }
+  }
+
+  function syncUserDatalist(lb, users) {
+    const dl = $('#dl-users');
+    if (!dl) return;
+    const seen = new Set();
+    const opts = [];
+    for (const u of [...(lb || []), ...(users || [])]) {
+      if (!u.nickname || seen.has(u.nickname)) continue;
+      seen.add(u.nickname);
+      opts.push(`<option value="${esc(u.nickname)}">${esc(u.display_name || u.nickname)}</option>`);
+    }
+    dl.innerHTML = opts.join('');
+  }
+
+  async function loadBillingLists() {
+    const cArg = { limit: state.codesLimit, offset: state.codesOffset };
+    if (state.codesSiteId) cArg.site_id = state.codesSiteId;
+    if (state.codesStatus) cArg.status = state.codesStatus;
+    if (state.codesQ) cArg.q = state.codesQ;
+
+    const eArg = { limit: state.entLimit, offset: state.entOffset };
+    if (state.entSiteId) eArg.site_id = state.entSiteId;
+    if (state.entQ) eArg.q = state.entQ;
+
+    const [cl, el] = await Promise.all([
+      adminRpc('codes_list', cArg),
+      adminRpc('entitlements_list', eArg),
+    ]);
+    state.lastCodes = cl.items || [];
+    state.codesTotal = cl.total || 0;
+    state.lastEntitlements = el.items || [];
+    state.entTotal = el.total || 0;
+    renderCodesTable(state.lastCodes, state.codesTotal);
+    renderEntitlementsTable(state.lastEntitlements, state.entTotal);
+  }
+
+  async function refreshBillingAndOverview() {
+    const [ov, sl] = await Promise.all([
+      adminRpc('overview', currentFilter()),
+      adminRpc('sites_list', { from: state.from, to: state.to }),
+      loadBillingLists(),
+    ]);
+    state.sites = sl.sites || [];
+    renderOverview(ov);
+    renderSitesTable(state.sites);
+  }
+
+  function renderCodesTable(items, total) {
+    const tb = $('#tb-codes');
+    if (!tb) return;
+    if (!items.length) {
+      tb.innerHTML = '<tr><td colspan="9" class="empty">暂无符合条件的兑换码</td></tr>';
+    } else {
+      tb.innerHTML = items.map(c => {
+        const stBadge = c.status === 'unused' ? '<span class="badge teal">待核销</span>'
+          : c.status === 'used' ? '<span class="badge green">已核销</span>'
+          : '<span class="badge red">已作废</span>';
+        const buyer = c.used_by_uid
+          ? `<button type="button" class="btn btn-sm" data-open-uid="${esc(c.used_by_uid)}" style="height:24px;padding:0 7px">${esc(c.used_by_name || c.used_by_uid.slice(0, 8))}</button>`
+          : '<span style="color:var(--muted)">--</span>';
+        const act = c.status === 'unused'
+          ? `<button type="button" class="btn btn-sm btn-danger" data-revoke-hint="${esc(c.code_hint)}" data-revoke-site="${esc(c.site_id)}" style="height:24px;padding:0 8px">作废</button>`
+          : '<span style="color:var(--muted)">--</span>';
+        return `<tr class="tabular">
+          <td><strong>${esc(c.site_name)}</strong></td>
+          <td><code class="mono">${esc(c.code_hint)}</code></td>
+          <td>${stBadge}</td>
+          <td>¥${esc(c.price_cny)} / ${esc(c.valid_days)}天</td>
+          <td style="color:var(--muted)">${esc(c.batch_note || '--')}</td>
+          <td>${buyer}</td>
+          <td style="color:var(--muted)">${esc(c.used_bj || '--')}</td>
+          <td style="color:var(--muted)">${esc(c.created_bj)}</td>
+          <td>${act}</td>
+        </tr>`;
+      }).join('');
+      tb.querySelectorAll('[data-open-uid]').forEach(b => b.onclick = () => openUserDetail(b.dataset.openUid));
+      tb.querySelectorAll('[data-revoke-hint]').forEach(b => b.onclick = async () => {
+        const hint = b.dataset.revokeHint, sid = b.dataset.revokeSite;
+        if (!confirm(`确认作废兑换码 ${hint}？作废后将无法兑换。`)) return;
+        b.disabled = true;
+        try {
+          const r = await adminRpc('codes_revoke', { site_id: sid, code_hint: hint });
+          if (r.error) throw new Error(r.error);
+          await refreshBillingAndOverview();
+        } catch (err) { showAppErr('作废失败：' + (err.message || '未知错误')); b.disabled = false; }
+      });
+    }
+    const page = Math.floor(state.codesOffset / state.codesLimit) + 1;
+    const pages = Math.max(1, Math.ceil(total / state.codesLimit));
+    $('#codes-page-info').textContent = `共 ${total} 条 · 第 ${page}/${pages} 页`;
+    $('#codes-prev').disabled = state.codesOffset <= 0;
+    $('#codes-next').disabled = state.codesOffset + state.codesLimit >= total;
+  }
+
+  function renderEntitlementsTable(items, total) {
+    const tb = $('#tb-entitlements');
+    if (!tb) return;
+    if (!items.length) {
+      tb.innerHTML = '<tr><td colspan="8" class="empty">暂无已发放的课程授权记录</td></tr>';
+    } else {
+      tb.innerHTML = items.map(e => {
+        const stBadge = e.active ? '<span class="badge teal">有效</span>' : '<span class="badge red">已过期</span>';
+        const srcBadge = e.source === 'admin' ? '<span class="badge amber">后台发放</span>' : '<span class="badge">兑换码</span>';
+        return `<tr class="tabular">
+          <td><button type="button" class="btn btn-sm" data-open-uid="${esc(e.user_id)}" style="height:26px;padding:0 8px"><strong>${esc(e.display_name || e.nickname)}</strong></button></td>
+          <td>${esc(e.site_name)}</td>
+          <td>${stBadge}</td>
+          <td style="color:var(--muted)">${esc(e.expires_bj)}</td>
+          <td>${e.active ? `<strong>${e.days_left}</strong> 天` : '0 天'}</td>
+          <td>${srcBadge}</td>
+          <td><code class="mono" style="font-size:11.5px">${esc(e.last_code_hint || '--')}</code></td>
+          <td style="display:flex;gap:5px">
+            <button type="button" class="btn btn-sm" data-renew-uid="${esc(e.user_id)}" data-renew-site="${esc(e.site_id)}" style="height:24px;padding:0 8px">+180天</button>
+            ${e.active ? `<button type="button" class="btn btn-sm btn-danger" data-ungrant-uid="${esc(e.user_id)}" data-ungrant-site="${esc(e.site_id)}" data-ungrant-name="${esc(e.display_name || e.nickname)}" style="height:24px;padding:0 8px">收回</button>` : ''}
+          </td>
+        </tr>`;
+      }).join('');
+      tb.querySelectorAll('[data-open-uid]').forEach(b => b.onclick = () => openUserDetail(b.dataset.openUid));
+      tb.querySelectorAll('[data-renew-uid]').forEach(b => b.onclick = async () => {
+        if (!confirm('确认为该用户续期 180 天？')) return;
+        b.disabled = true;
+        try {
+          const r = await adminRpc('entitlement_grant', { user_id: b.dataset.renewUid, site_id: b.dataset.renewSite, valid_days: 180 });
+          if (r.error) throw new Error(r.error);
+          await refreshBillingAndOverview();
+        } catch (err) { showAppErr('续期失败：' + (err.message || '未知错误')); b.disabled = false; }
+      });
+      tb.querySelectorAll('[data-ungrant-uid]').forEach(b => b.onclick = async () => {
+        if (!confirm(`确认立即收回「${b.dataset.ungrantName}」在 ${b.dataset.ungrantSite} 的访问权限？`)) return;
+        b.disabled = true;
+        try {
+          const r = await adminRpc('entitlement_revoke', { user_id: b.dataset.ungrantUid, site_id: b.dataset.ungrantSite });
+          if (r.error) throw new Error(r.error);
+          await refreshBillingAndOverview();
+        } catch (err) { showAppErr('收回失败：' + (err.message || '未知错误')); b.disabled = false; }
+      });
+    }
+    const page = Math.floor(state.entOffset / state.entLimit) + 1;
+    const pages = Math.max(1, Math.ceil(total / state.entLimit));
+    $('#ent-page-info').textContent = `共 ${total} 条 · 第 ${page}/${pages} 页`;
+    $('#ent-prev').disabled = state.entOffset <= 0;
+    $('#ent-next').disabled = state.entOffset + state.entLimit >= total;
   }
 
   function renderOverview(ov) {
@@ -821,10 +1175,16 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
     $('#k-active').textContent = `活跃账号 ${ov.active_users_range ?? 0} 人`;
     $('#k-pv').textContent = ov.total_pv ?? 0;
     $('#k-saves').textContent = ov.total_saves ?? 0;
+    $('#k-ent').textContent = ov.active_entitlements ?? 0;
+    $('#k-unused').textContent = `待核销码 ${ov.codes_unused ?? 0} 个`;
+    const used = ov.codes_used ?? 0;
+    $('#k-used').textContent = used;
+    $('#k-rev').textContent = `按 ¥9.9 估算 ¥${(used * 9.9).toFixed(1)}`;
     $('#k-sess').textContent = ov.active_sessions ?? 0;
     $('#k-locked').textContent = ov.locked_users ?? 0;
 
     const list = ov.site_breakdown || [];
+    const metaMap = new Map(state.sites.map(x => [x.site_id, x]));
     const grid = $('#site-grid');
     if (!list.length) {
       grid.innerHTML = '<div class="empty">暂无网站数据</div>';
@@ -833,6 +1193,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
     grid.innerHTML = list.map(s => {
       const pct = s.avg_progress_pct != null ? Number(s.avg_progress_pct) : 0;
       const acc = s.avg_accuracy != null ? `${s.avg_accuracy}%` : '--';
+      const meta = metaMap.get(s.site_id) || {};
       const sel = state.siteId === s.site_id ? 'selected' : '';
       return `
         <article class="site-card ${sel}" data-site-card="${esc(s.site_id)}">
@@ -852,6 +1213,10 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
           <div class="sc-foot tabular">
             <span>均进度 ${pct}% (${s.users_with_progress} 人)</span>
             <span>错 ${s.total_wrong} · 考 ${s.total_exams}</span>
+          </div>
+          <div class="site-pay-line tabular">
+            <span>已授权 ${meta.entitled_users ?? 0} 人</span>
+            <span>余码 ${meta.unused_codes ?? 0}</span>
           </div>
         </article>`;
     }).join('');
@@ -1070,6 +1435,8 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
         <td><strong>${esc(s.site_name)}</strong></td>
         <td><span class="badge ${s.is_active ? 'teal' : ''}">${s.is_active ? '启用' : '停用'}</span></td>
         <td class="tabular">${s.learners}</td>
+        <td class="tabular"><strong>${s.entitled_users ?? 0}</strong></td>
+        <td class="tabular">${s.unused_codes ?? 0}</td>
         <td class="tabular">${s.answer_keys_cnt}</td>
         <td class="tabular">${s.uv_range} / ${s.pv_range}</td>
       </tr>`).join('');
@@ -1116,17 +1483,81 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
         </div>`;
       }).join('') || '<div class="empty">该用户暂无任何网站答题存档</div>';
 
+      const entList = d.entitlements || [];
+      const activeSiteOpts = state.sites.filter(s => s.is_active).map(s =>
+        `<option value="${esc(s.site_id)}">${esc(s.site_name)}</option>`
+      ).join('') || state.sites.map(s => `<option value="${esc(s.site_id)}">${esc(s.site_name)}</option>`).join('');
+      const entHtml = `<div class="drawer-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong>课程付费权限</strong>
+          <span class="badge ${entList.some(e => e.active) ? 'teal' : ''}">有效 ${entList.filter(e => e.active).length} 科</span>
+        </div>
+        ${entList.length ? entList.map(e => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px">
+            <div style="min-width:0">
+              <strong>${esc(e.site_name)}</strong>
+              <span class="badge ${e.active ? 'teal' : 'red'}" style="margin-left:4px">${e.active ? `剩 ${e.days_left} 天` : '已过期'}</span>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:2px" class="tabular">至 ${esc(e.expires_bj)} · ${e.source === 'admin' ? '后台发放' : '兑换码'} (${esc(e.last_code_hint || '--')})</div>
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0">
+              <button type="button" class="btn btn-sm" data-dr-renew="${esc(e.site_id)}" style="height:26px;padding:0 8px">+180天</button>
+              ${e.active ? `<button type="button" class="btn btn-sm btn-danger" data-dr-revoke="${esc(e.site_id)}" style="height:26px;padding:0 8px">收回</button>` : ''}
+            </div>
+          </div>`).join('') : '<div style="font-size:12.5px;color:var(--muted)">暂未解锁任何付费课程</div>'}
+        <form id="dr-grant-form" class="drawer-grant">
+          <select id="dr-grant-site" name="site_id" aria-label="选择科目">${activeSiteOpts}</select>
+          <input class="input tabular" name="valid_days" type="number" min="1" max="3650" value="180" aria-label="授权天数" style="height:36px">
+          <button type="submit" class="btn btn-primary btn-sm" style="height:36px">发放 / 续期</button>
+        </form>
+        <div id="dr-grant-msg" style="font-size:12px;margin-top:6px"></div>
+      </div>`;
+
       const visHtml = (d.recent_visits || []).length ? `
         <div class="table-wrap" style="margin-top:8px">
           <table><thead><tr><th>时间 (北京)</th><th>网站</th><th>事件</th></tr></thead>
-          <tbody>${d.recent_visits.map(v => `<tr class="tabular"><td>${esc(v.time_bj)}</td><td>${esc(v.site_id)}</td><td><span class="badge">${esc(v.event)}</span></td></tr>`).join('')}</tbody></table>
+          <tbody>${d.recent_visits.map(v => `<tr class="tabular"><td>${esc(v.time_bj)}</td><td>${esc(v.site_id)}</td><td><span class="badge ${v.event === 'redeem' ? 'teal' : ''}">${esc(v.event)}</span></td></tr>`).join('')}</tbody></table>
         </div>` : '<div class="empty">暂无访问记录</div>';
 
       $('#dr-body').innerHTML = `
-        <h4 style="margin:6px 0 10px;font-size:13.5px">各网站独立学习进度</h4>
+        <h4 style="margin:6px 0 8px;font-size:13.5px">付费授权与一键发放</h4>
+        ${entHtml}
+        <h4 style="margin:16px 0 10px;font-size:13.5px">各网站独立学习进度</h4>
         ${progHtml}
         <h4 style="margin:18px 0 6px;font-size:13.5px">近期访问流水（近 100 条，北京时间）</h4>
         ${visHtml}`;
+
+      const drMsg = $('#dr-grant-msg');
+      $('#dr-grant-form').onsubmit = async ev => {
+        ev.preventDefault();
+        const sid = ev.target.elements.site_id.value;
+        const days = Number(ev.target.elements.valid_days.value) || 180;
+        drMsg.textContent = '正在发放…';
+        try {
+          const r = await adminRpc('entitlement_grant', { user_id: uid, site_id: sid, valid_days: days });
+          if (r.error) throw new Error(r.error);
+          await refreshBillingAndOverview();
+          await openUserDetail(uid);
+        } catch (err) { drMsg.className = 'err-msg'; drMsg.textContent = err.message || '发放失败'; }
+      };
+      $('#dr-body').querySelectorAll('[data-dr-renew]').forEach(b => b.onclick = async () => {
+        b.disabled = true;
+        try {
+          const r = await adminRpc('entitlement_grant', { user_id: uid, site_id: b.dataset.drRenew, valid_days: 180 });
+          if (r.error) throw new Error(r.error);
+          await refreshBillingAndOverview();
+          await openUserDetail(uid);
+        } catch (err) { drMsg.className = 'err-msg'; drMsg.textContent = err.message || '续期失败'; b.disabled = false; }
+      });
+      $('#dr-body').querySelectorAll('[data-dr-revoke]').forEach(b => b.onclick = async () => {
+        if (!confirm(`确认立即收回该用户在 ${b.dataset.drRevoke} 的权限？`)) return;
+        b.disabled = true;
+        try {
+          const r = await adminRpc('entitlement_revoke', { user_id: uid, site_id: b.dataset.drRevoke });
+          if (r.error) throw new Error(r.error);
+          await refreshBillingAndOverview();
+          await openUserDetail(uid);
+        } catch (err) { drMsg.className = 'err-msg'; drMsg.textContent = err.message || '收回失败'; b.disabled = false; }
+      });
     } catch (e) {
       $('#dr-body').innerHTML = `<div class="banner">${esc(e.message || '加载失败')}</div>`;
     }
@@ -1187,11 +1618,141 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
       btn.onclick = () => {
         $('#main-tabs').querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === btn));
         const target = btn.dataset.tab;
-        ['leaderboard', 'users', 'analytics', 'sites'].forEach(t => {
+        ['leaderboard', 'billing', 'users', 'analytics', 'sites'].forEach(t => {
           $('#tab-' + t).hidden = (t !== target);
         });
       };
     });
+
+    // Billing sub-tabs
+    $('#billing-subtabs').querySelectorAll('button').forEach(btn => {
+      btn.onclick = () => {
+        $('#billing-subtabs').querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+        const target = btn.dataset.btab;
+        $('#btab-codes').hidden = target !== 'codes';
+        $('#btab-entitlements').hidden = target !== 'entitlements';
+      };
+    });
+
+    // Batch generate redemption codes
+    $('#code-gen-form').onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target.elements;
+      const msg = $('#cg-msg');
+      const btn = $('#cg-submit');
+      const siteId = f.site_id.value;
+      const count = Math.min(200, Math.max(1, Number(f.count.value) || 10));
+      const validDays = Math.min(3650, Math.max(1, Number(f.valid_days.value) || 180));
+      const priceFen = Math.max(0, Math.round((Number(f.price_cny.value) || 0) * 100));
+      const batchNote = f.batch_note.value.trim();
+      btn.disabled = true; msg.className = ''; msg.textContent = '正在生成…';
+      try {
+        const r = await adminRpc('codes_generate', {
+          site_id: siteId, count, valid_days: validDays, price_fen: priceFen, batch_note: batchNote || null
+        });
+        if (!r.ok || r.error) throw new Error(r.error || '生成失败');
+        const codes = r.codes || [];
+        state.lastGenMeta = { site_id: r.site_id, site_name: r.site_name, valid_days: r.valid_days, price_cny: r.price_cny, batch_note: batchNote, codes };
+        $('#cg-output').value = codes.map(x => x.code).join('\n');
+        $('#code-gen-result').hidden = false;
+        msg.className = 'ok-msg';
+        msg.textContent = `已生成 ${r.count} 个「${r.site_name}」兑换码！`;
+        await refreshBillingAndOverview();
+      } catch (err) {
+        msg.className = 'err-msg';
+        msg.textContent = '生成失败：' + (err.message || '未知错误');
+      } finally { btn.disabled = false; }
+    };
+    $('#cg-copy').onclick = async () => {
+      const txt = $('#cg-output').value;
+      if (!txt) return;
+      try { await navigator.clipboard.writeText(txt); $('#cg-msg').className = 'ok-msg'; $('#cg-msg').textContent = '已复制全部明文兑换码到剪贴板。'; }
+      catch { $('#cg-output').select(); document.execCommand('copy'); $('#cg-msg').textContent = '已选中，请按 Ctrl+C 复制。'; }
+    };
+    $('#cg-csv').onclick = () => {
+      const m = state.lastGenMeta;
+      if (!m || !m.codes.length) return;
+      const header = ['科目', 'site_id', '兑换码(明文)', '尾号', '有效天数', '参考单价(元)', '批次备注'].map(csvCell).join(',');
+      const lines = m.codes.map(c => [m.site_name, m.site_id, c.code, c.hint, m.valid_days, m.price_cny, m.batch_note].map(csvCell).join(','));
+      downloadFile(`codes_${m.site_id}_${m.batch_note || bjTodayStr()}.csv`, '\uFEFF' + [header, ...lines].join('\r\n'), 'text/csv;charset=utf-8');
+    };
+    $('#cg-clear').onclick = () => {
+      state.lastGenMeta = null;
+      $('#cg-output').value = '';
+      $('#code-gen-result').hidden = true;
+    };
+
+    // Manual entitlement grant
+    $('#grant-form').onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target.elements;
+      const msg = $('#gf-msg');
+      const btn = $('#gf-submit');
+      const target = f.target.value.trim();
+      const siteId = f.site_id.value;
+      const validDays = Math.min(3650, Math.max(1, Number(f.valid_days.value) || 180));
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(target);
+      const arg = isUuid ? { user_id: target, site_id: siteId, valid_days: validDays } : { nickname: target, site_id: siteId, valid_days: validDays };
+      btn.disabled = true; msg.className = ''; msg.textContent = '正在发放…';
+      try {
+        const r = await adminRpc('entitlement_grant', arg);
+        if (!r.ok || r.error) throw new Error(r.error || '发放失败');
+        msg.className = 'ok-msg';
+        msg.textContent = `已解锁 ${target}（至 ${r.expires_bj}，剩 ${r.days_left} 天）。`;
+        f.target.value = '';
+        await refreshBillingAndOverview();
+      } catch (err) {
+        msg.className = 'err-msg';
+        msg.textContent = '发放失败：' + (err.message || '未知错误');
+      } finally { btn.disabled = false; }
+    };
+
+    // Codes list filters & actions
+    const applyCodes = () => {
+      state.codesSiteId = $('#cf-site').value;
+      state.codesStatus = $('#cf-status').value;
+      state.codesQ = $('#cf-q').value.trim();
+      state.codesOffset = 0;
+      loadBillingLists().catch(err => err.authDenied ? signOut() : showAppErr('兑换码列表加载失败：' + err.message));
+    };
+    $('#cf-apply').onclick = applyCodes;
+    $('#cf-q').addEventListener('keydown', e => { if (e.key === 'Enter') applyCodes(); });
+    $('#codes-prev').onclick = () => { state.codesOffset = Math.max(0, state.codesOffset - state.codesLimit); loadBillingLists(); };
+    $('#codes-next').onclick = () => { state.codesOffset += state.codesLimit; loadBillingLists(); };
+    $('#cf-revoke-batch').onclick = async () => {
+      const note = prompt('请输入要整批作废的批次备注（batch_note），仅作废未核销的兑换码：');
+      if (!note || !note.trim()) return;
+      const sid = $('#cf-site').value || null;
+      if (!confirm(`确认作废批次「${note.trim()}」${sid ? `（科目 ${sid}）` : '（全部科目）'}中所有未核销的兑换码？`)) return;
+      try {
+        const r = await adminRpc('codes_revoke', Object.assign({ batch_note: note.trim() }, sid ? { site_id: sid } : {}));
+        if (r.error) throw new Error(r.error);
+        alert(`已作废 ${r.revoked_count ?? 0} 个未核销兑换码。`);
+        await refreshBillingAndOverview();
+      } catch (err) { showAppErr('整批作废失败：' + (err.message || '未知错误')); }
+    };
+    $('#cf-export').onclick = () => {
+      const header = ['科目', 'site_id', '尾号提示', '状态', '单价(元)', '有效天数', '批次备注', '核销人', '核销时间(北京)', '创建时间(北京)'].map(csvCell).join(',');
+      const lines = state.lastCodes.map(c => [c.site_name, c.site_id, c.code_hint, c.status, c.price_cny, c.valid_days, c.batch_note || '', c.used_by_name || '', c.used_bj || '', c.created_bj].map(csvCell).join(','));
+      downloadFile(`codes_inventory_${bjTodayStr()}.csv`, '\uFEFF' + [header, ...lines].join('\r\n'), 'text/csv;charset=utf-8');
+    };
+
+    // Entitlements list filters & actions
+    const applyEnt = () => {
+      state.entSiteId = $('#ef-site').value;
+      state.entQ = $('#ef-q').value.trim();
+      state.entOffset = 0;
+      loadBillingLists().catch(err => err.authDenied ? signOut() : showAppErr('权限列表加载失败：' + err.message));
+    };
+    $('#ef-apply').onclick = applyEnt;
+    $('#ef-q').addEventListener('keydown', e => { if (e.key === 'Enter') applyEnt(); });
+    $('#ent-prev').onclick = () => { state.entOffset = Math.max(0, state.entOffset - state.entLimit); loadBillingLists(); };
+    $('#ent-next').onclick = () => { state.entOffset += state.entLimit; loadBillingLists(); };
+    $('#ef-export').onclick = () => {
+      const header = ['用户名', 'user_id', '科目', 'site_id', '状态', '到期时间(北京)', '剩余天数', '来源', '尾号/备注'].map(csvCell).join(',');
+      const lines = state.lastEntitlements.map(e => [e.display_name || e.nickname, e.user_id, e.site_name, e.site_id, e.active ? '有效' : '已过期', e.expires_bj, e.days_left, e.source, e.last_code_hint || ''].map(csvCell).join(','));
+      downloadFile(`entitlements_${bjTodayStr()}.csv`, '\uFEFF' + [header, ...lines].join('\r\n'), 'text/csv;charset=utf-8');
+    };
 
     // Pagination
     $('#users-prev').onclick = () => { state.usersOffset = Math.max(0, state.usersOffset - state.usersLimit); loadAll(); };
@@ -1204,13 +1765,17 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
       const msg = $('#site-msg');
       msg.textContent = '正在保存…';
       try {
-        const res = await adminRpc('site_upsert', {
-          site_id: f.site_id.value.trim(),
+        const sid = f.site_id.value.trim();
+        const existingCfg = state.sites.find(x => x.site_id === sid)?.config;
+        const payload = {
+          site_id: sid,
           site_name: f.site_name.value.trim(),
           site_url: f.site_url.value.trim() || null,
           description: f.description.value.trim() || null,
           is_active: f.is_active.checked
-        });
+        };
+        if (existingCfg && typeof existingCfg === 'object') payload.config = existingCfg;
+        const res = await adminRpc('site_upsert', payload);
         if (res.error) { msg.textContent = res.error; return; }
         msg.textContent = `已保存站点：${res.site_id}`;
         await loadAll();
