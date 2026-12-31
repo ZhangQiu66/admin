@@ -338,7 +338,43 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
   font-size: 11.5px; color: var(--accent); margin-top: 4px;
   display: flex; justify-content: space-between; font-weight: 600;
 }
+.free-panel {
+  border: 1px solid var(--amber); border-radius: 12px; padding: 14px 16px;
+  background: var(--bg); margin-bottom: 16px;
+}
+.free-panel.has-active {
+  background: linear-gradient(135deg, var(--amber-soft), var(--surface));
+}
+.free-form {
+  display: grid; grid-template-columns: 1.15fr 1fr 1.15fr 1fr auto; gap: 10px; align-items: end;
+}
+.free-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+.free-chips {
+  display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.free-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 8px 4px 10px; border-radius: 999px; font-size: 12px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.free-chip.is-free { border-color: var(--amber); background: var(--amber-soft); }
+.free-chip button {
+  height: 22px; padding: 0 7px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.free-chip button:hover { border-color: var(--accent); color: var(--accent); }
+.free-chip button.stop { border-color: var(--crimson); color: var(--crimson); }
+.site-free-tag {
+  margin-top: 6px; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+  background: var(--amber-soft); color: var(--amber); display: inline-flex; align-items: center; gap: 4px;
+}
+@media (max-width: 1120px) {
+  .free-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .free-form .free-submit-wrap { grid-column: 1 / -1; }
+}
 @media (max-width: 640px) {
+  .free-form { grid-template-columns: 1fr; }
   .drawer-grant { grid-template-columns: 1fr 1fr; }
   .drawer-grant button { grid-column: 1 / -1; }
 }
@@ -513,6 +549,43 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
 
       <!-- 1.5 付费与兑换码管理 -->
       <div id="tab-billing" hidden>
+        <div class="free-panel" id="free-panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <h4 style="margin:0;font-size:14px">网站限时免费（限免）控制</h4>
+            <span class="badge" id="free-summary-badge">当前 0 科限免</span>
+          </div>
+          <form id="free-form" class="free-form">
+            <label class="field" style="margin-bottom:0">目标网站
+              <select id="ff-site" name="site_id" required></select>
+            </label>
+            <label class="field" style="margin-bottom:0">限免模式
+              <select id="ff-mode" name="mode" required>
+                <option value="until">限时免费（到截止时间）</option>
+                <option value="always">长期免费（手动关闭）</option>
+                <option value="off">恢复正常付费（¥9.9）</option>
+              </select>
+            </label>
+            <label class="field" id="ff-until-wrap" style="margin-bottom:0">截止时间（北京时间）
+              <input class="input tabular" id="ff-until" name="free_until" type="datetime-local">
+            </label>
+            <label class="field" id="ff-note-wrap" style="margin-bottom:0">角标备注（可选）
+              <input class="input" id="ff-note" name="note" maxlength="40" placeholder="如 元旦限免">
+            </label>
+            <div class="free-submit-wrap">
+              <button type="submit" class="btn btn-primary" id="ff-submit" style="height:42px;white-space:nowrap">应用限免设置</button>
+            </div>
+          </form>
+          <div class="free-presets">
+            <span style="font-size:12px;color:var(--muted)">快捷填截止时间：</span>
+            <button type="button" class="btn btn-sm" data-free-hours="24">24 小时</button>
+            <button type="button" class="btn btn-sm" data-free-hours="72">3 天</button>
+            <button type="button" class="btn btn-sm" data-free-hours="168">7 天</button>
+            <button type="button" class="btn btn-sm" data-free-hours="336">14 天</button>
+            <span id="ff-msg" style="font-size:12.5px;margin-left:auto"></span>
+          </div>
+          <div class="free-chips" id="free-chips"></div>
+        </div>
+
         <div class="split-grid" style="margin-bottom:16px">
           <div class="billing-card">
             <h4><span>批量生成兑换码</span><span class="badge teal">仅存 SHA-256 哈希</span></h4>
@@ -1005,6 +1078,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
       const pfx = s.config?.code_prefix ? ` [${s.config.code_prefix}]` : '';
       return `<option value="${esc(s.site_id)}">${esc(s.site_name)}${esc(pfx)}</option>`;
     }).join('') || allOpts;
+    const allGrantOpt = `<option value="__all__">★ 全部启用科目（一键全开）</option>`;
 
     const sel = $('#f-site');
     const prev = state.siteId;
@@ -1015,14 +1089,25 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
     if (cf) { cf.innerHTML = '<option value="">全部科目</option>' + allOpts; cf.value = state.codesSiteId; }
     const ef = $('#ef-site');
     if (ef) { ef.innerHTML = '<option value="">全部科目</option>' + allOpts; ef.value = state.entSiteId; }
-    for (const id of ['#cg-site', '#gf-site']) {
-      const el = $(id);
-      if (el) {
-        const cur = el.value;
-        el.innerHTML = activeOpts;
-        if (cur && [...el.options].some(o => o.value === cur)) el.value = cur;
-      }
+    const cg = $('#cg-site');
+    if (cg) {
+      const cur = cg.value;
+      cg.innerHTML = activeOpts;
+      if (cur && [...cg.options].some(o => o.value === cur)) cg.value = cur;
     }
+    const gf = $('#gf-site');
+    if (gf) {
+      const cur = gf.value;
+      gf.innerHTML = allGrantOpt + activeOpts;
+      if (cur && [...gf.options].some(o => o.value === cur)) gf.value = cur;
+    }
+    const ff = $('#ff-site');
+    if (ff) {
+      const cur = ff.value;
+      ff.innerHTML = `<option value="__all__">★ 全部启用科目（一键限免）</option>` + activeOpts;
+      if (cur && [...ff.options].some(o => o.value === cur)) ff.value = cur;
+    }
+    renderFreeChips();
   }
 
   function syncUserDatalist(lb, users) {
@@ -1060,6 +1145,47 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
     renderEntitlementsTable(state.lastEntitlements, state.entTotal);
   }
 
+  function renderFreeChips() {
+    const box = $('#free-chips');
+    const panel = $('#free-panel');
+    const badge = $('#free-summary-badge');
+    if (!box) return;
+    const active = state.sites.filter(s => s.is_active);
+    const freeCnt = active.filter(s => s.is_free).length;
+    if (panel) panel.classList.toggle('has-active', freeCnt > 0);
+    if (badge) {
+      badge.className = 'badge ' + (freeCnt > 0 ? 'amber' : '');
+      badge.textContent = freeCnt > 0 ? `当前 ${freeCnt} 科限免中` : '全部按正常付费';
+    }
+    box.innerHTML = active.map(s => {
+      const txt = !s.is_free ? '付费'
+        : s.free_mode === 'always' ? '长期免费'
+        : `限免至 ${esc((s.free_until_bj || '').slice(5))}`;
+      const btn = s.is_free
+        ? `<button type="button" class="stop" data-qfree-off="${esc(s.site_id)}">结束</button>`
+        : `<button type="button" data-qfree-24="${esc(s.site_id)}">+24h</button>`;
+      return `<span class="free-chip ${s.is_free ? 'is-free' : ''}" title="${esc(s.free_note || '')}"><strong>${esc(s.site_name)}</strong><span style="color:var(--muted)">${txt}</span>${btn}</span>`;
+    }).join('');
+    box.querySelectorAll('[data-qfree-24]').forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const r = await adminRpc('site_free_set', { site_id: b.dataset.qfree24, mode: 'until', hours: 24, note: '24h 限免' });
+        if (r.error) throw new Error(r.error);
+        const m = $('#ff-msg'); m.className = 'ok-msg'; m.textContent = `已开启 24h 限免（至 ${r.free_until_bj}）。`;
+        await refreshBillingAndOverview();
+      } catch (err) { err.authDenied ? signOut() : showAppErr('限免设置失败：' + (err.message || '未知错误')); b.disabled = false; }
+    });
+    box.querySelectorAll('[data-qfree-off]').forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const r = await adminRpc('site_free_set', { site_id: b.dataset.qfreeOff, mode: 'off' });
+        if (r.error) throw new Error(r.error);
+        const m = $('#ff-msg'); m.className = 'ok-msg'; m.textContent = '已恢复正常付费。';
+        await refreshBillingAndOverview();
+      } catch (err) { err.authDenied ? signOut() : showAppErr('关闭限免失败：' + (err.message || '未知错误')); b.disabled = false; }
+    });
+  }
+
   async function refreshBillingAndOverview() {
     const [ov, sl] = await Promise.all([
       adminRpc('overview', currentFilter()),
@@ -1067,6 +1193,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
       loadBillingLists(),
     ]);
     state.sites = sl.sites || [];
+    syncSiteDropdown();
     renderOverview(ov);
     renderSitesTable(state.sites);
   }
@@ -1176,7 +1303,8 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
     $('#k-pv').textContent = ov.total_pv ?? 0;
     $('#k-saves').textContent = ov.total_saves ?? 0;
     $('#k-ent').textContent = ov.active_entitlements ?? 0;
-    $('#k-unused').textContent = `待核销码 ${ov.codes_unused ?? 0} 个`;
+    const freeCnt = ov.free_sites_count ?? 0;
+    $('#k-unused').textContent = `待核销码 ${ov.codes_unused ?? 0} 个` + (freeCnt > 0 ? ` · ${freeCnt}科限免` : '');
     const used = ov.codes_used ?? 0;
     $('#k-used').textContent = used;
     $('#k-rev').textContent = `按 ¥9.9 估算 ¥${(used * 9.9).toFixed(1)}`;
@@ -1218,6 +1346,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
             <span>已授权 ${meta.entitled_users ?? 0} 人</span>
             <span>余码 ${meta.unused_codes ?? 0}</span>
           </div>
+          ${meta.is_free ? `<div class="site-free-tag">${meta.free_mode === 'always' ? '长期免费中' : `限免至 ${esc((meta.free_until_bj || '').slice(5))}`}${meta.free_note ? ' · ' + esc(meta.free_note) : ''}</div>` : ''}
         </article>`;
     }).join('');
     grid.querySelectorAll('[data-site-card]').forEach(el => {
@@ -1433,7 +1562,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
       <tr class="clickable" data-fill-site="${esc(s.site_id)}">
         <td><code>${esc(s.site_id)}</code></td>
         <td><strong>${esc(s.site_name)}</strong></td>
-        <td><span class="badge ${s.is_active ? 'teal' : ''}">${s.is_active ? '启用' : '停用'}</span></td>
+        <td><span class="badge ${s.is_active ? 'teal' : ''}">${s.is_active ? '启用' : '停用'}</span>${s.is_free ? ' <span class="badge amber">限免</span>' : ''}</td>
         <td class="tabular">${s.learners}</td>
         <td class="tabular"><strong>${s.entitled_users ?? 0}</strong></td>
         <td class="tabular">${s.unused_codes ?? 0}</td>
@@ -1488,9 +1617,12 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
         `<option value="${esc(s.site_id)}">${esc(s.site_name)}</option>`
       ).join('') || state.sites.map(s => `<option value="${esc(s.site_id)}">${esc(s.site_name)}</option>`).join('');
       const entHtml = `<div class="drawer-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
-          <strong>课程付费权限</strong>
-          <span class="badge ${entList.some(e => e.active) ? 'teal' : ''}">有效 ${entList.filter(e => e.active).length} 科</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <strong>课程付费权限 <span class="badge ${entList.some(e => e.active) ? 'teal' : ''}" style="margin-left:4px">有效 ${entList.filter(e => e.active).length} 科</span></strong>
+          <div style="display:flex;gap:5px">
+            <button type="button" class="btn btn-sm btn-primary" id="dr-grant-all-btn" style="height:26px;padding:0 9px">全开180天</button>
+            ${entList.some(e => e.active) ? `<button type="button" class="btn btn-sm btn-danger" id="dr-revoke-all-btn" style="height:26px;padding:0 9px">收回全部</button>` : ''}
+          </div>
         </div>
         ${entList.length ? entList.map(e => `
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px">
@@ -1505,7 +1637,7 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
             </div>
           </div>`).join('') : '<div style="font-size:12.5px;color:var(--muted)">暂未解锁任何付费课程</div>'}
         <form id="dr-grant-form" class="drawer-grant">
-          <select id="dr-grant-site" name="site_id" aria-label="选择科目">${activeSiteOpts}</select>
+          <select id="dr-grant-site" name="site_id" aria-label="选择科目"><option value="__all__">★ 全部启用科目（一键全开）</option>${activeSiteOpts}</select>
           <input class="input tabular" name="valid_days" type="number" min="1" max="3650" value="180" aria-label="授权天数" style="height:36px">
           <button type="submit" class="btn btn-primary btn-sm" style="height:36px">发放 / 续期</button>
         </form>
@@ -1527,13 +1659,42 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
         ${visHtml}`;
 
       const drMsg = $('#dr-grant-msg');
+      const drAllBtn = $('#dr-grant-all-btn');
+      if (drAllBtn) {
+        drAllBtn.onclick = async () => {
+          if (!confirm(`确认为「${acc.display_name || acc.nickname}」一键开通/续期全部启用科目（180 天）？`)) return;
+          drAllBtn.disabled = true; drMsg.textContent = '正在批量发放…';
+          try {
+            const r = await adminRpc('entitlement_grant', { user_id: uid, grant_all: true, valid_days: 180 });
+            if (r.error) throw new Error(r.error);
+            await refreshBillingAndOverview();
+            await openUserDetail(uid);
+          } catch (err) { drMsg.className = 'err-msg'; drMsg.textContent = err.message || '批量发放失败'; drAllBtn.disabled = false; }
+        };
+      }
+      const drRevAllBtn = $('#dr-revoke-all-btn');
+      if (drRevAllBtn) {
+        drRevAllBtn.onclick = async () => {
+          if (!confirm(`确认立即收回「${acc.display_name || acc.nickname}」的全部课程权限？`)) return;
+          drRevAllBtn.disabled = true;
+          try {
+            const r = await adminRpc('entitlement_revoke', { user_id: uid, revoke_all: true });
+            if (r.error) throw new Error(r.error);
+            await refreshBillingAndOverview();
+            await openUserDetail(uid);
+          } catch (err) { drMsg.className = 'err-msg'; drMsg.textContent = err.message || '收回失败'; drRevAllBtn.disabled = false; }
+        };
+      }
       $('#dr-grant-form').onsubmit = async ev => {
         ev.preventDefault();
         const sid = ev.target.elements.site_id.value;
         const days = Number(ev.target.elements.valid_days.value) || 180;
         drMsg.textContent = '正在发放…';
         try {
-          const r = await adminRpc('entitlement_grant', { user_id: uid, site_id: sid, valid_days: days });
+          const payload = sid === '__all__'
+            ? { user_id: uid, grant_all: true, valid_days: days }
+            : { user_id: uid, site_id: sid, valid_days: days };
+          const r = await adminRpc('entitlement_grant', payload);
           if (r.error) throw new Error(r.error);
           await refreshBillingAndOverview();
           await openUserDetail(uid);
@@ -1634,6 +1795,66 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
       };
     });
 
+    // Limited-time free (限免) control
+    const syncFreeMode = () => {
+      const m = $('#ff-mode').value;
+      $('#ff-until-wrap').hidden = m !== 'until';
+      $('#ff-note-wrap').hidden = m === 'off';
+    };
+    const fillBjLocal = hours => {
+      const dt = new Date(Date.now() + hours * 3600 * 1000);
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(dt).reduce((a, p) => (a[p.type] = p.value, a), {});
+      $('#ff-until').value = `${parts.year}-${parts.month}-${parts.day}T${parts.hour === '24' ? '00' : parts.hour}:${parts.minute}`;
+    };
+    fillBjLocal(72);
+    syncFreeMode();
+    $('#ff-mode').onchange = syncFreeMode;
+    $('#free-panel').querySelectorAll('[data-free-hours]').forEach(b => {
+      b.onclick = () => {
+        $('#ff-mode').value = 'until';
+        syncFreeMode();
+        fillBjLocal(Number(b.dataset.freeHours) || 24);
+      };
+    });
+    $('#free-form').onsubmit = async e => {
+      e.preventDefault();
+      const f = e.target.elements;
+      const msg = $('#ff-msg');
+      const btn = $('#ff-submit');
+      const sid = f.site_id.value;
+      const mode = f.mode.value;
+      const payload = {
+        apply_all: sid === '__all__',
+        mode,
+        note: f.note.value.trim() || null,
+      };
+      if (sid !== '__all__') payload.site_id = sid;
+      if (mode === 'until') {
+        if (!f.free_until.value) { msg.className = 'err-msg'; msg.textContent = '请选择限免截止时间'; return; }
+        payload.free_until = f.free_until.value;
+      }
+      if (sid === '__all__' && mode !== 'off' && !confirm(`确认开启全部启用科目的${mode === 'always' ? '长期免费' : '限时免费（至 ' + f.free_until.value.replace('T', ' ') + '）'}？`)) return;
+      btn.disabled = true; msg.className = ''; msg.textContent = '正在应用…';
+      try {
+        const r = await adminRpc('site_free_set', payload);
+        if (!r.ok || r.error) throw new Error(r.error || '设置失败');
+        msg.className = 'ok-msg';
+        msg.textContent = mode === 'off'
+          ? `已将 ${r.updated_count} 个站点恢复为正常付费。`
+          : mode === 'always'
+          ? `已将 ${r.updated_count} 个站点设为长期免费。`
+          : `已开启 ${r.updated_count} 个站点限免，截止 ${r.free_until_bj}（北京时间）。`;
+        await refreshBillingAndOverview();
+      } catch (err) {
+        if (err.authDenied) { await signOut(); return; }
+        msg.className = 'err-msg';
+        msg.textContent = '设置失败：' + (err.message || '未知错误');
+      } finally { btn.disabled = false; }
+    };
+
     // Batch generate redemption codes
     $('#code-gen-form').onsubmit = async e => {
       e.preventDefault();
@@ -1692,16 +1913,21 @@ tbody tr.clickable:hover { background: var(--accent-soft); }
       const siteId = f.site_id.value;
       const validDays = Math.min(3650, Math.max(1, Number(f.valid_days.value) || 180));
       const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(target);
-      const arg = isUuid ? { user_id: target, site_id: siteId, valid_days: validDays } : { nickname: target, site_id: siteId, valid_days: validDays };
+      const arg = isUuid ? { user_id: target, valid_days: validDays } : { nickname: target, valid_days: validDays };
+      if (siteId === '__all__') arg.grant_all = true;
+      else arg.site_id = siteId;
       btn.disabled = true; msg.className = ''; msg.textContent = '正在发放…';
       try {
         const r = await adminRpc('entitlement_grant', arg);
         if (!r.ok || r.error) throw new Error(r.error || '发放失败');
         msg.className = 'ok-msg';
-        msg.textContent = `已解锁 ${target}（至 ${r.expires_bj}，剩 ${r.days_left} 天）。`;
+        msg.textContent = r.grant_all
+          ? `已为 ${target} 一键开通/续期全部 ${r.granted_count} 个科目（+${r.valid_days} 天，最早到期 ${r.expires_bj || '--'}）。`
+          : `已解锁 ${target}（至 ${r.expires_bj}，剩 ${r.days_left} 天）。`;
         f.target.value = '';
         await refreshBillingAndOverview();
       } catch (err) {
+        if (err.authDenied) { await signOut(); return; }
         msg.className = 'err-msg';
         msg.textContent = '发放失败：' + (err.message || '未知错误');
       } finally { btn.disabled = false; }
